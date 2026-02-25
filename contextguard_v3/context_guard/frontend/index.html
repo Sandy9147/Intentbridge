@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextGuard - Conversation Clarity Engine</title>
+
+  <!-- Fonts: Instrument Serif (display) + DM Sans (body) + Fira Code (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js must load before app.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<section id="auth-screen" class="auth-screen">
+  <div class="auth-brand-panel">
+    <div class="auth-brand-content">
+      <div class="auth-wordmark">
+        <span class="auth-wordmark-cg">CG</span>
+        <span class="auth-wordmark-name">ContextGuard</span>
+      </div>
+      <h1>Catch misunderstandings before they happen</h1>
+      <p>Clarity-first communication intelligence for teams, relationships, and client conversations.</p>
+    </div>
+    <div class="auth-blur auth-blur-a"></div>
+    <div class="auth-blur auth-blur-b"></div>
+    <div class="auth-blur auth-blur-c"></div>
+  </div>
+
+  <div class="auth-card-wrap">
+    <div class="auth-card" id="auth-card">
+      <div class="auth-card-head">
+        <h2 id="auth-card-title">Sign In</h2>
+        <p id="auth-card-subtitle">Welcome back. Continue with clarity.</p>
+      </div>
+
+      <form id="signin-form" novalidate>
+        <div class="auth-field">
+          <input class="auth-input" id="signin-email" type="email" placeholder="Email" required />
+          <label for="signin-email">Email</label>
+          <small class="field-error hidden" data-error-for="signin-email"></small>
+        </div>
+        <div class="auth-field">
+          <input class="auth-input" id="signin-password" type="password" placeholder="Password" required />
+          <label for="signin-password">Password</label>
+          <small class="field-error hidden" data-error-for="signin-password"></small>
+        </div>
+        <div class="auth-row">
+          <label class="remember-me"><input type="checkbox" checked /> Remember me</label>
+          <button type="button" class="auth-link-btn">Forgot Password</button>
+        </div>
+        <small id="signin-error" class="field-error hidden"></small>
+        <button class="auth-submit-btn" type="submit">Sign In</button>
+        <p class="auth-switch-row">Don't have an account? <button class="auth-switch" type="button" data-target="signup">Sign Up</button></p>
+      </form>
+
+      <form id="signup-form" class="hidden" novalidate>
+        <div class="auth-field">
+          <input class="auth-input" id="signup-name" type="text" placeholder="Full Name" required />
+          <label for="signup-name">Full Name</label>
+          <small class="field-error hidden" data-error-for="signup-name"></small>
+        </div>
+        <div class="auth-field">
+          <input class="auth-input" id="signup-email" type="email" placeholder="Email" required />
+          <label for="signup-email">Email</label>
+          <small class="field-error hidden" data-error-for="signup-email"></small>
+        </div>
+        <div class="auth-field">
+          <input class="auth-input" id="signup-password" type="password" placeholder="Password" required />
+          <label for="signup-password">Password</label>
+          <small class="field-error hidden" data-error-for="signup-password"></small>
+        </div>
+        <div class="auth-field">
+          <input class="auth-input" id="signup-confirm" type="password" placeholder="Confirm Password" required />
+          <label for="signup-confirm">Confirm Password</label>
+          <small class="field-error hidden" data-error-for="signup-confirm"></small>
+        </div>
+        <small id="signup-error" class="field-error hidden"></small>
+        <button class="auth-submit-btn" type="submit">Create Account</button>
+        <div class="social-row">
+          <button class="social-btn" type="button">Google</button>
+          <button class="social-btn" type="button">GitHub</button>
+        </div>
+        <p class="auth-switch-row">Already have an account? <button class="auth-switch" type="button" data-target="signin">Sign In</button></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="app-shell" class="hidden">
+<!-- â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ SIDEBAR â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ -->
+<aside id="sidebar">
+
+  <div class="sidebar-header">
+    <div class="wordmark">
+      <span class="wordmark-cg">CG</span>
+      <span class="wordmark-name">ContextGuard</span>
+    </div>
+    <div class="wordmark-tagline">Conversation Clarity Engine</div>
+  </div>
+
+  <div class="backend-status">
+    <span class="status-dot loading" id="status-dot"></span>
+    <span id="status-text">Connecting...</span>
+    <span id="status-uptime"></span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-btn active" data-page="chat">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v7a2 2 0 01-2 2H6l-4 4V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      Chat
+    </button>
+    <button class="nav-btn" data-page="analytics">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="3" y="10" width="3" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="8.5" y="6" width="3" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="2" width="3" height="15" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+      Analytics
+    </button>
+    <button class="nav-btn" data-page="history">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      History
+    </button>
+    <button class="nav-btn" data-page="batch">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h12M4 14h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Batch Import
+    </button>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Active Session</div>
+
+    <div id="conv-id-box" class="conv-id-box hidden" title="Click to copy session ID">
+      <svg viewBox="0 0 16 16" fill="none" style="width:11px;height:11px;flex-shrink:0;opacity:.5"><path d="M2 4h7v9H2zM7 2h7v9h-3.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <span id="conv-id-value"></span>
+    </div>
+
+    <div class="session-btns">
+      <button class="btn btn-primary btn-sm" id="btn-new-conv">New Session</button>
+      <button class="btn btn-ghost btn-sm" id="btn-clear-conv" disabled>Clear</button>
+    </div>
+  </div>
+
+  <div class="sidebar-section" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+    <div class="sidebar-section-title">Recent Sessions</div>
+    <div id="recent-list" class="recent-list">
+      <span class="text-muted" style="font-size:0.72rem;padding:0.25rem 0;">Loading...</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="auth-user-pill">
+      <strong id="auth-user-name">Authenticated User</strong>
+      <span id="auth-user-email"></span>
+    </div>
+    <button class="nav-btn" id="btn-logout">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M7 4H4a1 1 0 00-1 1v10a1 1 0 001 1h3M11 14l4-4-4-4M15 10H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Logout
+    </button>
+    <button class="nav-btn" id="btn-settings">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Settings
+    </button>
+  </div>
+
+</aside>
+
+<!-- Mobile toggle -->
+<button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle menu">
+  <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+
+<!-- â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ MAIN â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ -->
+<div class="main-wrap">
+
+  <!-- â”€â”€ CHAT â”€â”€ -->
+  <section class="page" id="page-chat">
+    <!-- Welcome state -->
+    <div id="chat-welcome">
+      <div class="welcome-hero">
+        <div class="welcome-badge">Real-life clarity</div>
+        <h1 class="welcome-title">Say it clearly. <em>Feel understood.</em></h1>
+        <p class="welcome-body">A calmer way to chat when words matter.</p>
+        <div class="welcome-cta-row">
+          <button class="btn btn-primary btn-hero" id="btn-start-conv">
+            Start a Conversation
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M5 10h10M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="welcome-emotion-line">Less confusion. Less tension. Better conversations.</div>
+        <div class="welcome-quick-pills">
+          <span>Work Teams</span>
+          <span>Clients</span>
+          <span>Relationships</span>
+        </div>
+      </div>
+    </div>
+    <!-- Active chat state -->
+    <div id="chat-active" class="hidden chat-active-layout">
+
+      <header class="chat-topbar">
+        <div class="chat-topbar-title">
+          <span>Conversation Analysis</span>
+        </div>
+        <div class="chat-stats-strip">
+          <div class="cstat">
+            <span class="cstat-n" id="stat-total">0</span>
+            <span class="cstat-l">Messages</span>
+          </div>
+          <div class="cstat cstat-high">
+            <span class="cstat-n" id="stat-high">0</span>
+            <span class="cstat-l">High Risk</span>
+            <span class="cstat-hint">Potential confusion detected</span>
+          </div>
+          <div class="cstat cstat-medium">
+            <span class="cstat-n" id="stat-medium">0</span>
+            <span class="cstat-l">Medium</span>
+            <span class="cstat-hint">Needs clarification</span>
+          </div>
+          <div class="cstat cstat-low">
+            <span class="cstat-n" id="stat-low">0</span>
+            <span class="cstat-l">Clear</span>
+            <span class="cstat-hint">Safe communication</span>
+          </div>
+          <div class="cstat">
+            <span class="cstat-n" id="stat-amb">-</span>
+            <span class="cstat-l">Avg Ambiguity</span>
+          </div>
+        </div>
+        <div class="chat-topbar-actions">
+          <button class="btn btn-ghost btn-sm" id="btn-export">Export</button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="empty-state">
+          <div class="empty-state-icon">Chat</div>
+          <div class="empty-state-title">Session active</div>
+          <div class="empty-state-sub">Type a message below and press Enter to analyse it</div>
+        </div>
+      </div>
+
+      <section id="chat-scenarios" class="chat-scenarios">
+        <div class="chat-scenarios-title">Used For</div>
+        <div class="chat-scenarios-list">
+          <button type="button" class="scenario-chip" data-template="Team collaboration: We need the release finalized by Friday at 4 PM. Please confirm your ownership and deadline.">Team collaboration</button>
+          <button type="button" class="scenario-chip" data-template="Student group project: I will complete the research summary by Wednesday 6 PM and share it in the group drive.">Student group projects</button>
+          <button type="button" class="scenario-chip" data-template="Client communication: I will send the revised proposal by Tuesday at 11 AM with pricing and delivery timeline included.">Client communication</button>
+          <button type="button" class="scenario-chip" data-template="Love relationship: I felt unheard during our call. Can we talk tonight at 8 PM and agree on how we communicate better?">Love relationship clarity</button>
+          <button type="button" class="scenario-chip" data-template="Family and friends: I can help on Sunday between 2 PM and 4 PM. Please confirm if that time works for you.">Family and friends</button>
+        </div>
+      </section>
+
+      <section id="post-analysis-panel" class="post-analysis hidden" aria-live="polite">
+        <div class="post-analysis-head">
+          <span class="post-analysis-title">Latest Analysis</span>
+          <span class="post-analysis-time" id="post-analysis-time"></span>
+        </div>
+        <div id="post-analysis-body"></div>
+      </section>
+      <footer class="chat-composer">
+        <div class="composer-row">
+          <select id="speaker-select" class="speaker-sel" aria-label="Speaker">
+            <option value="A">You</option>
+            <option value="B">Alex</option>
+            <option value="system">System</option>
+          </select>
+          <textarea id="chat-input" class="composer-input"
+            placeholder='Type a message to analyse...  e.g. "I&#39;ll get it done soon"'
+            autocomplete="off" maxlength="2000" rows="1"></textarea>
+          <button class="btn btn-primary" id="btn-send">Analyse &rarr;</button>
+        </div>
+        <div class="composer-meta">
+          <label class="live-coach-toggle" for="live-coaching-toggle">
+            <input type="checkbox" id="live-coaching-toggle" checked />
+            <span>Live Clarity Mode</span>
+          </label>
+          <button class="btn btn-ghost btn-sm ws-btn" id="btn-ws-toggle">
+            <span class="ws-dot" id="ws-dot"></span>
+            <span id="ws-label">Connect Live (WebSocket)</span>
+          </button>
+          <span class="composer-hint">Enter to send Â· Shift+Enter for newline</span>
+        </div>
+        <div id="conversation-summary" class="conversation-summary">
+          <div class="conversation-summary-title">Conversation Insight</div>
+          <div class="conversation-summary-body">
+            <span id="summary-ambiguous">0 ambiguous phrases detected</span>
+            <span id="summary-clarifications">0 clarifications needed</span>
+            <span id="summary-clarity">Overall clarity score: 100%</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- â”€â”€ ANALYTICS â”€â”€ -->
+  <section class="page hidden" id="page-analytics">
+    <div class="page-header">
+      <h1 class="page-title">Analytics</h1>
+      <p class="page-subtitle">Risk patterns, ambiguity trends and speaker breakdown for the active conversation</p>
+    </div>
+
+    <div id="analytics-empty" class="page-body">
+      <div class="empty-state" style="margin-top:4rem">
+        <div class="empty-state-icon">Analytics</div>
+        <div class="empty-state-title">No data yet</div>
+        <div class="empty-state-sub">Analyse some messages in Chat first - charts will appear here automatically</div>
+      </div>
+    </div>
+
+    <div id="analytics-content" class="page-body hidden">
+
+      <div class="metrics-grid" style="margin-bottom:2rem">
+        <div class="metric-card total">
+          <div class="metric-value" id="an-total">-</div>
+          <div class="metric-label">Messages</div>
+        </div>
+        <div class="metric-card high">
+          <div class="metric-value" id="an-high">-</div>
+          <div class="metric-label">High Risk</div>
+          <div class="metric-note">Potential confusion detected</div>
+        </div>
+        <div class="metric-card medium">
+          <div class="metric-value" id="an-medium">-</div>
+          <div class="metric-label">Medium Risk</div>
+          <div class="metric-note">Needs clarification</div>
+        </div>
+        <div class="metric-card low">
+          <div class="metric-value" id="an-low">-</div>
+          <div class="metric-label">Clear</div>
+          <div class="metric-note">Safe communication</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="an-avgr">-</div>
+          <div class="metric-label">Avg Risk Score</div>
+        </div>
+      </div>
+
+      <div class="mini-trends">
+        <div class="mini-trend-card">
+          <div class="mini-trend-title">Risk Trend</div>
+          <div class="mini-trend-wrap"><canvas id="chart-risk-mini"></canvas></div>
+        </div>
+        <div class="mini-trend-card">
+          <div class="mini-trend-title">Ambiguity Trend</div>
+          <div class="mini-trend-wrap"><canvas id="chart-amb-mini"></canvas></div>
+        </div>
+      </div>
+
+      <div class="charts-row-2">
+        <div class="chart-card">
+          <div class="chart-card-title">Risk Score Over Time</div>
+          <div class="chart-wrap"><canvas id="chart-risk-time"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title">Risk Distribution</div>
+          <div class="chart-wrap"><canvas id="chart-dist"></canvas></div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:1.25rem">
+        <div class="chart-card-title">Ambiguity vs. Semantic Similarity</div>
+        <div class="chart-wrap" style="height:180px"><canvas id="chart-amb-sim"></canvas></div>
+      </div>
+
+      <div class="charts-row-2">
+        <div class="chart-card">
+          <div class="chart-card-title">Top Vague Words</div>
+          <div class="chart-wrap"><canvas id="chart-vague"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title">Speaker Risk Breakdown</div>
+          <div id="speaker-breakdown" class="speaker-grid"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- â”€â”€ HISTORY â”€â”€ -->
+  <section class="page hidden" id="page-history">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">History</h1>
+        <p class="page-subtitle">Browse, inspect and export all stored conversations</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="btn-refresh-history">Refresh</button>
+    </div>
+    <div class="page-body">
+      <div class="history-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 11.5l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input type="search" id="history-search" placeholder="Filter by session ID..." />
+        </div>
+        <span class="text-muted" id="history-count"></span>
+      </div>
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+  <!-- â”€â”€ BATCH â”€â”€ -->
+  <section class="page hidden" id="page-batch">
+    <div class="page-header">
+      <h1 class="page-title">Batch Import</h1>
+      <p class="page-subtitle">Analyse an entire conversation at once - paste text, upload JSON, or run a demo scenario</p>
+    </div>
+    <div class="page-body">
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="paste" role="tab">Paste Text</button>
+        <button class="tab-btn" data-tab="upload" role="tab">Upload JSON</button>
+        <button class="tab-btn" data-tab="demo" role="tab">Demo Scenario</button>
+      </div>
+
+      <!-- Paste tab -->
+      <div class="tab-panel active" id="tab-paste">
+        <p class="tab-hint">One message per line. Prefix with <code>A:</code> or <code>B:</code> for speakers. Unprefixed lines alternate automatically.</p>
+        <textarea id="paste-input" rows="8" placeholder="A: I'll send the report soon.&#10;B: When exactly?&#10;A: Maybe by end of day, should be fine."></textarea>
+        <button class="btn btn-primary" id="btn-paste-analyse" style="margin-top:.75rem">Analyse All Messages &rarr;</button>
+      </div>
+
+      <!-- Upload tab -->
+      <div class="tab-panel" id="tab-upload">
+        <p class="tab-hint">Upload a JSON file: <code>[{"text": "...", "speaker": "A"}, ...]</code></p>
+        <label class="upload-zone">
+          <svg viewBox="0 0 40 40" fill="none" width="36" height="36"><path d="M20 8v16M13 15l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 28h24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Click to select a JSON file, or drag and drop</span>
+          <input type="file" id="upload-file" accept=".json" style="display:none" />
+        </label>
+        <div id="upload-preview" class="upload-preview hidden">
+          <div class="upload-preview-label">Preview</div>
+          <div id="upload-preview-body"></div>
+        </div>
+        <button class="btn btn-primary" id="btn-upload-analyse" style="margin-top:.75rem" disabled>Analyse All Messages &rarr;</button>
+      </div>
+
+      <!-- Demo tab -->
+      <div class="tab-panel" id="tab-demo">
+        <p class="tab-hint">Select a pre-built scenario that demonstrates multi-level risk detection.</p>
+        <div class="form-group">
+          <label class="form-label" for="demo-select">Scenario</label>
+          <select id="demo-select"></select>
+        </div>
+        <div id="demo-preview" class="demo-preview"></div>
+        <button class="btn btn-primary" id="btn-demo-run" style="margin-top:.75rem">Run Analysis -></button>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /main-wrap -->
+
+<!-- â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ MODALS â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ -->
+
+<!-- Confirm dialog -->
+<div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="confirm-title">Confirm</h2>
+    </div>
+    <div class="modal-body" id="confirm-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger"    id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings dialog -->
+<div class="modal-overlay" id="settings-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Settings</h2>
+      <button class="modal-close" id="settings-close" aria-label="Close">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="settings-api-key">API Key</label>
+        <input type="text" id="settings-api-key" placeholder="Leave empty to disable authentication" autocomplete="off" />
+        <span class="form-hint">Only required if the backend has <code>API_KEY</code> set in <code>.env</code></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="settings-backend-url">Backend URL</label>
+        <input type="text" id="settings-backend-url" placeholder="http://localhost:8000/api/v1" />
+        <span class="form-hint">Change only if your backend runs on a different host or port</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="settings-close-2">Cancel</button>
+      <button class="btn btn-primary"   id="settings-save">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+<script>
+  // Second settings close button alias
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('settings-close-2')?.addEventListener('click', () =>
+      document.getElementById('settings-modal')?.classList.remove('open'));
+  });
+</script>
+</div>
+</body>
+</html>
+
+
+

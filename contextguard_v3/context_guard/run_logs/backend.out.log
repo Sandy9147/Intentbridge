@@ -1,0 +1,141 @@
+2026-02-23 18:43:45 | INFO     | app.core.logging_config | Logging configured: level=INFO json=False
+2026-02-23 18:43:45 | INFO     | app.main | Starting Context Collapse Detection System v1.0.0
+2026-02-23 18:43:45 | INFO     | app.db.database | SQLite DB initialised: sqlite:///./context_collapse.db
+2026-02-23 18:43:45 | INFO     | app.main | Loading NLP embedding model: all-MiniLM-L6-v2
+2026-02-23 18:43:45 | WARNING  | app.nlp.embedder | DEV_NO_MODEL is set — using deterministic dummy embedder.
+2026-02-23 18:43:45 | INFO     | app.nlp.embedder | Dummy embedder ready (dim=128).
+2026-02-23 18:43:45 | INFO     | app.main | NLP model ready.
+2026-02-23 18:43:45 | INFO     | app.main | Frontend expected at: http://localhost:5500
+INFO:     127.0.0.1:58079 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52648 - "OPTIONS /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53615 - "OPTIONS /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52648 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53615 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52967 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59261 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59261 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63032 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52855 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52855 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53300 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53300 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62472 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62472 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+2026-02-23 18:45:58 | INFO     | app.storage.conversation_store | Created conversation: 04b60cfe-720e-4e7f-8b6a-d6e336ad2142
+INFO:     127.0.0.1:62472 - "POST /api/v1/conversations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62472 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62472 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61830 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61830 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61830 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55510 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50281 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50281 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58603 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59080 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59080 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60894 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64256 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64256 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58475 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53158 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53158 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65371 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65371 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52701 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52701 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62814 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62814 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63874 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63869 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63869 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63869 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63869 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-02-23 18:52:17 | INFO     | app.storage.conversation_store | Created conversation: d098905b-3007-4c1b-a58e-2f1006ece2f3
+INFO:     127.0.0.1:56858 - "POST /api/v1/conversations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56858 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58044 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58044 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58044 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "OPTIONS /api/v1/conversations/d098905b-3007-4c1b-a58e-2f1006ece2f3/analyse HTTP/1.1" 200 OK
+2026-02-23 18:52:38 | INFO     | app.nlp.detector | Analysis | conv=d098905b-3007-4c1b-a58e-2f1006ece2f3 msg=005352e0-1be7-4154-ad4b-8f33d06f9186 level=RiskLevel.LOW score=0.0000
+INFO:     127.0.0.1:61224 - "POST /api/v1/conversations/d098905b-3007-4c1b-a58e-2f1006ece2f3/analyse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "OPTIONS /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63912 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "OPTIONS /api/v1/conversations/d098905b-3007-4c1b-a58e-2f1006ece2f3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/d098905b-3007-4c1b-a58e-2f1006ece2f3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/conversations/04b60cfe-720e-4e7f-8b6a-d6e336ad2142/export?format=json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61224 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-02-23 18:53:09 | INFO     | app.routers.websocket | WS connected: conv=04b60cfe-720e-4e7f-8b6a-d6e336ad2142
+INFO:     127.0.0.1:64391 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-02-23 18:53:16 | INFO     | app.nlp.detector | Analysis | conv=04b60cfe-720e-4e7f-8b6a-d6e336ad2142 msg=79119bf4-0ee9-4822-aad8-1618bb3be552 level=RiskLevel.LOW score=0.0000
+INFO:     127.0.0.1:64391 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64391 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-02-23 18:53:27 | INFO     | app.nlp.detector | Analysis | conv=04b60cfe-720e-4e7f-8b6a-d6e336ad2142 msg=f297169c-09f1-44f3-a1bd-f194a9dd5fe6 level=RiskLevel.MEDIUM score=0.5460
+INFO:     127.0.0.1:52728 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52728 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50786 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53805 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53805 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58995 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58995 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58995 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58995 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58995 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63786 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62836 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58186 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58186 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61149 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61274 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61274 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62598 - "OPTIONS /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58562 - "OPTIONS /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54254 - "OPTIONS /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57495 - "OPTIONS /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58562 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62598 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57495 - "GET /api/v1/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54254 - "GET /api/v1/health HTTP/1.1" 200 OK

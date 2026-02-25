@@ -1,0 +1,16 @@
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:14] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:54] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:54] "GET /css/main.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:54] "GET /js/app.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/api.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/state.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/sidebar.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/ui.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/chat.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/history.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/analytics.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /js/batch.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] code 404, message File not found
+::ffff:127.0.0.1 - - [23/Feb/2026 18:44:55] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:51:12] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [23/Feb/2026 18:55:39] "GET / HTTP/1.1" 200 -

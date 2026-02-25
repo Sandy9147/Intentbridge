@@ -1,0 +1,8 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\sande\\Desktop\\Intentbridge\\contextguard_v3\\context_guard\\backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [24556] using StatReload
+INFO:     Started server process [3124]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50864 - "WebSocket /api/v1/ws/04b60cfe-720e-4e7f-8b6a-d6e336ad2142" [accepted]
+INFO:     connection open
